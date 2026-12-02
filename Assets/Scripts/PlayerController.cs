@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody), typeof(PlayerInput))]
 public sealed class PlayerController : MonoBehaviour
 {
+    [SerializeField] private OrbitGame game;
     [SerializeField] private float acceleration = 24f;
     [SerializeField] private float normalSpeed = 7.5f;
 
@@ -22,6 +23,9 @@ public sealed class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (game.IsFinished)
+            return;
+
         body.AddForce(new Vector3(movement.x, 0f, movement.y) * acceleration, ForceMode.Acceleration);
 
         Vector3 velocity = body.linearVelocity;
@@ -31,5 +35,19 @@ public sealed class PlayerController : MonoBehaviour
             planar = planar.normalized * normalSpeed;
             body.linearVelocity = new Vector3(planar.x, velocity.y, planar.z);
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (game.IsFinished)
+            return;
+
+        if (other.TryGetComponent(out Pickup pickup) && pickup.TryCollect())
+            game.AddPickup();
+    }
+
+    public void Park()
+    {
+        body.isKinematic = true;
     }
 }
