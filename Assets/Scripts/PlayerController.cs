@@ -7,9 +7,17 @@ public sealed class PlayerController : MonoBehaviour
     [SerializeField] private OrbitGame game;
     [SerializeField] private float acceleration = 24f;
     [SerializeField] private float normalSpeed = 7.5f;
+    [SerializeField] private float boostedSpeed = 13f;
+    [SerializeField] private float boostDuration = 1.25f;
+    [SerializeField] private float boostCooldown = 2f;
 
     private Rigidbody body;
     private Vector2 movement;
+    private float boostEnd;
+    private float nextBoost;
+
+    public float BoostRemaining => Mathf.Max(0f, boostEnd - Time.time);
+    public float CooldownRemaining => Mathf.Max(0f, nextBoost - Time.time);
 
     private void Awake()
     {
@@ -30,9 +38,10 @@ public sealed class PlayerController : MonoBehaviour
 
         Vector3 velocity = body.linearVelocity;
         Vector3 planar = new Vector3(velocity.x, 0f, velocity.z);
-        if (planar.sqrMagnitude > normalSpeed * normalSpeed)
+        float speedLimit = BoostRemaining > 0f ? boostedSpeed : normalSpeed;
+        if (planar.sqrMagnitude > speedLimit * speedLimit)
         {
-            planar = planar.normalized * normalSpeed;
+            planar = planar.normalized * speedLimit;
             body.linearVelocity = new Vector3(planar.x, velocity.y, planar.z);
         }
     }
@@ -50,6 +59,17 @@ public sealed class PlayerController : MonoBehaviour
     {
         if (collision.collider.CompareTag("Enemy"))
             game.Lose();
+    }
+
+    public bool TryBoost(Vector3 direction)
+    {
+        if (game.IsFinished || Time.time < nextBoost)
+            return false;
+
+        boostEnd = Time.time + boostDuration;
+        nextBoost = Time.time + boostCooldown;
+        body.linearVelocity = direction * boostedSpeed + Vector3.up * body.linearVelocity.y;
+        return true;
     }
 
     public void Park()

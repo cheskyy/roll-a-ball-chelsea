@@ -12,6 +12,7 @@ public sealed class OrbitGame : MonoBehaviour
     [SerializeField] private Pickup[] pickups;
     [SerializeField] private TMP_Text pickupCount;
     [SerializeField] private Image[] pickupSegments;
+    [SerializeField] private TMP_Text boostStatus;
     [SerializeField] private GameObject resultPanel;
     [SerializeField] private TMP_Text resultTitle;
     [SerializeField] private TMP_Text resultText;
@@ -33,7 +34,29 @@ public sealed class OrbitGame : MonoBehaviour
         bool restart = Keyboard.current?.rKey.wasPressedThisFrame == true
             || Gamepad.current?.startButton.wasPressedThisFrame == true;
         if (restart)
+        {
             SceneManager.LoadScene(gameObject.scene.buildIndex);
+            return;
+        }
+
+        if (IsFinished)
+            return;
+
+        if (player.BoostRemaining > 0f)
+        {
+            boostStatus.text = "AKTIF";
+            boostStatus.color = mint;
+        }
+        else if (player.CooldownRemaining > 0f)
+        {
+            boostStatus.text = "ISI ULANG";
+            boostStatus.color = amber;
+        }
+        else
+        {
+            boostStatus.text = "SIAP";
+            boostStatus.color = mint;
+        }
     }
 
     public void AddPickup()
