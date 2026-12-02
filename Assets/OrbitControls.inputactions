@@ -1,0 +1,144 @@
+{
+  "name": "OrbitControls",
+  "maps": [
+    {
+      "name": "Player",
+      "id": "25c271e5-e823-4b63-9202-7ebf7627c3e5",
+      "actions": [
+        {
+          "name": "Move",
+          "type": "Value",
+          "id": "551efdf0-5838-4a2d-8b2a-07e8406971f5",
+          "expectedControlType": "Vector2",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": true
+        }
+      ],
+      "bindings": [
+        {
+          "name": "",
+          "id": "ff2c72ce-4405-44b0-9677-98dbbf146fdc",
+          "path": "<Gamepad>/leftStick",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": false,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "WASD",
+          "id": "01349485-60d0-4d44-9768-684e76294544",
+          "path": "2DVector",
+          "action": "Move",
+          "isComposite": true,
+          "isPartOfComposite": false,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "up",
+          "id": "5251cd99-79bf-455a-9973-daa0ea01995d",
+          "path": "<Keyboard>/w",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "down",
+          "id": "9482deb9-53e8-41ea-9c70-ee02a5f4cbe5",
+          "path": "<Keyboard>/s",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "left",
+          "id": "2c68bfe4-e9ec-421e-a47b-fd2d73178558",
+          "path": "<Keyboard>/a",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "right",
+          "id": "eb437fd4-00b8-4130-8206-4311d74f2a86",
+          "path": "<Keyboard>/d",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "Panah",
+          "id": "10c386dd-8fc9-45c7-9b76-013bef86885a",
+          "path": "2DVector",
+          "action": "Move",
+          "isComposite": true,
+          "isPartOfComposite": false,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "up",
+          "id": "f9458df5-1fae-47cc-b07e-f9c6943b8d99",
+          "path": "<Keyboard>/upArrow",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "down",
+          "id": "2cafbc41-c645-4f33-8456-dd25aae5807b",
+          "path": "<Keyboard>/downArrow",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "left",
+          "id": "8bd7ec1d-148e-4fb0-9221-acc0f6c5b315",
+          "path": "<Keyboard>/leftArrow",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        },
+        {
+          "name": "right",
+          "id": "4bd10522-88a3-46d0-92bc-a754b2cbe498",
+          "path": "<Keyboard>/rightArrow",
+          "action": "Move",
+          "isComposite": false,
+          "isPartOfComposite": true,
+          "interactions": "",
+          "processors": "",
+          "groups": ""
+        }
+      ]
+    }
+  ],
+  "controlSchemes": []
+}
