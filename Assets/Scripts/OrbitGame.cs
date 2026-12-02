@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -7,6 +8,7 @@ using UnityEngine.UI;
 public sealed class OrbitGame : MonoBehaviour
 {
     [SerializeField] private PlayerController player;
+    [SerializeField] private GameObject enemy;
     [SerializeField] private Pickup[] pickups;
     [SerializeField] private TMP_Text pickupCount;
     [SerializeField] private Image[] pickupSegments;
@@ -15,6 +17,7 @@ public sealed class OrbitGame : MonoBehaviour
     [SerializeField] private TMP_Text resultText;
     [SerializeField] private Color mint;
     [SerializeField] private Color amber;
+    [SerializeField] private Color coral;
 
     private int collected;
 
@@ -42,9 +45,23 @@ public sealed class OrbitGame : MonoBehaviour
         UpdateScore();
         if (collected == pickups.Length)
         {
+            Destroy(enemy);
             player.Park();
             Finish("Misi selesai", "Semua kristal berhasil dikumpulkan.", mint);
         }
+    }
+
+    public void Lose()
+    {
+        if (IsFinished)
+            return;
+
+        Destroy(player.gameObject);
+        enemy.GetComponent<EnemyMovement>().enabled = false;
+        var agent = enemy.GetComponent<NavMeshAgent>();
+        if (agent.isOnNavMesh)
+            agent.isStopped = true;
+        Finish("Tertangkap", "Drone menyusul bola. Coba lagi.", coral);
     }
 
     private void UpdateScore()

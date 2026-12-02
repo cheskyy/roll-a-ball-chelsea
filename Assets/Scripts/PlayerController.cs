@@ -46,6 +46,12 @@ public sealed class PlayerController : MonoBehaviour
             game.AddPickup();
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.collider.CompareTag("Enemy"))
+            game.Lose();
+    }
+
     public void Park()
     {
         body.isKinematic = true;
